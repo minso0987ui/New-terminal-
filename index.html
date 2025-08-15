@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☠️ MONSTER TRADER | BINARY KILLER</title>
+    <style>
+        :root {
+            --blood: #ff0033;
+            --toxic: #00ff88;
+            --matrix: #00ff41;
+            --void: #000000;
+            --neon: #9d00ff;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--void);
+            color: var(--matrix);
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 0, 51, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 136, 0.1) 0%, transparent 25%);
+        }
+        .terminal {
+            width: 95%;
+            max-width: 500px;
+            border: 2px solid var(--blood);
+            border-radius: 8px;
+            box-shadow: 0 0 25px var(--blood);
+            background: rgba(0, 0, 0, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+        .terminal::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--toxic);
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--blood);
+            background: linear-gradient(90deg, 
+                rgba(255, 0, 51, 0.3), 
+                rgba(0, 0, 0, 0.8), 
+                rgba(157, 0, 255, 0.3));
+        }
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--blood);
+            text-shadow: 0 0 8px var(--blood);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+        .dev-name {
+            font-size: 12px;
+            color: var(--neon);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: var(--toxic);
+        }
+        .screen {
+            padding: 20px;
+        }
+        .input-box {
+            margin-bottom: 20px;
+        }
+        .input-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--toxic);
+            font-size: 14px;
+        }
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--neon);
+            color: var(--matrix);
+            font-size: 16px;
+            border-radius: 5px;
+            outline: none;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--blood), var(--neon));
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 51, 0.5);
+        }
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            animation: shine 2.5s infinite;
+        }
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        .selector-container {
+            margin-bottom: 15px;
+        }
+        .selector-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--toxic);
+            font-size: 14px;
+        }
+        .selector-container select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--neon);
+            color: var(--matrix);
+            font-size: 14px;
+            border-radius: 5px;
+            outline: none;
+        }
+        .time-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .time-btn {
+            padding: 10px;
+            text-align: center;
+            background: rgba(255, 0, 51, 0.15);
+            border: 1px solid var(--blood);
+            border-radius: 5px;
+            color: var(--matrix);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+        .time-btn:hover {
+            background: rgba(255, 0, 51, 0.25);
+        }
+        .time-btn.active {
+            background: var(--blood);
+            color: black;
+            font-weight: bold;
+            box-shadow: 0 0 8px var(--blood);
+        }
+        .signal-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.6s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .signal-box.buy {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--toxic);
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+        }
+        .signal-box.sell {
+            background: rgba(255, 0, 51, 0.1);
+            border: 1px solid var(--blood);
+            box-shadow: 0 0 12px rgba(255, 0, 51, 0.2);
+        }
+        .signal-action {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .signal-action.buy {
+            color: var(--toxic);
+            text-shadow: 0 0 8px var(--toxic);
+        }
+        .signal-action.sell {
+            color: var(--blood);
+            text-shadow: 0 0 8px var(--blood);
+        }
+        .signal-info {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .signal-time {
+            font-size: 12px;
+            color: var(--neon);
+        }
+        .error-shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <!-- Login Screen -->
+        <div class="screen" id="login-screen">
+            <div class="header">
+                <div class="title">MONSTER TRADER</div>
+                <div class="dev-name">DEVELOPED BY MONSTER TRADER</div>
+                <div class="subtitle">BINARY KILLER | SECURE ACCESS</div>
+            </div>
+            <div class="input-box">
+                <label>ENTER SECURITY CODE</label>
+                <input type="password" id="password" placeholder="●●●●">
+            </div>
+            <button class="btn" id="login-btn">ACTIVATE TERMINAL</button>
+        </div>
+
+        <!-- Trading Screen -->
+        <div class="screen" id="trading-screen" style="display: none;">
+            <div class="header">
+                <div class="title">MONSTER TRADER</div>
+                <div class="dev-name">DEVELOPED BY MONSTER TRADER</div>
+                <div class="subtitle">MULTI-PLATFORM KILL MODE</div>
+            </div>
+
+            <div class="selector-container">
+                <label>SELECT BINARY PLATFORM</label>
+                <select id="platform-select">
+                    <option value="IQ Option">IQ Option</option>
+                    <option value="Pocket Option">Pocket Option</option>
+                    <option value="Quotex">Quotex</option>
+                    <option value="Olymp Trade">Olymp Trade</option>
+                    <option value="Binary.com">Binary.com</option>
+                    <option value="ExpertOption">ExpertOption</option>
+                    <option value="Binomo">Binomo</option>
+                    <option value="RaceOption">RaceOption</option>
+                </select>
+            </div>
+
+            <div class="selector-container">
+                <label>SELECT OTC PAIR</label>
+                <select id="currency-select">
+                    <option value="CAD/CHF (OTC)">CAD/CHF (OTC)</option>
+                    <option value="USD/BRL (OTC)">USD/BRL (OTC)</option>
+                    <option value="CHF/JPY (OTC)">CHF/JPY (OTC)</option>
+                    <option value="NZD/CAD (OTC)">NZD/CAD (OTC)</option>
+                    <option value="NZD/CHF (OTC)">NZD/CHF (OTC)</option>
+                    <option value="USD/CHF (OTC)">USD/CHF (OTC)</option>
+                    <option value="USD/INR (OTC)">USD/INR (OTC)</option>
+                    <option value="CAD/JPY (OTC)">CAD/JPY (OTC)</option>
+                    <option value="USD/BDT (OTC)">USD/BDT (OTC)</option>
+                    <option value="ARS/USD (OTC)">ARS/USD (OTC)</option>
+                    <option value="USD/TRY (OTC)">USD/TRY (OTC)</option>
+                    <option value="EUR/SGD (OTC)">EUR/SGD (OTC)</option>
+                    <option value="BRL/USD (OTC)">BRL/USD (OTC)</option>
+                    <option value="EUR/CHF (OTC)">EUR/CHF (OTC)</option>
+                    <option value="DZD/USD (OTC)">DZD/USD (OTC)</option>
+                    <option value="USD/MXN (OTC)">USD/MXN (OTC)</option>
+                    <option value="USD/PKR (OTC)">USD/PKR (OTC)</option>
+                    <option value="USD/COP (OTC)">USD/COP (OTC)</option>
+                    <option value="INR/USD (OTC)">INR/USD (OTC)</option>
+                </select>
+            </div>
+
+            <div class="time-buttons">
+                <div class="time-btn" data-time="5s">5s</div>
+                <div class="time-btn" data-time="10s">10s</div>
+                <div class="time-btn" data-time="15s">15s</div>
+                <div class="time-btn" data-time="30s">30s</div>
+                <div class="time-btn active" data-time="1m">1m</div>
+                <div class="time-btn" data-time="3m">3m</div>
+                <div class="time-btn" data-time="5m">5m</div>
+                <div class="time-btn" data-time="15m">15m</div>
+            </div>
+
+            <button class="btn" id="signal-btn">GENERATE KILL SIGNAL</button>
+
+            <div class="signal-box" id="signal-box">
+                <div class="signal-action" id="signal-action"></div>
+                <div class="signal-info" id="signal-info"></div>
+                <div class="signal-time" id="signal-time"></div>
+            </div>
+
+            <button class="btn" id="logout-btn" style="margin-top: 20px; background: linear-gradient(45deg, var(--neon), var(--blood));">TERMINATE SESSION</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginScreen = document.getElementById('login-screen');
+        const tradingScreen = document.getElementById('trading-screen');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const passwordInput = document.getElementById('password');
+        const platformSelect = document.getElementById('platform-select');
+        const currencySelect = document.getElementById('currency-select');
+        const timeBtns = document.querySelectorAll('.time-btn');
+        const signalBtn = document.getElementById('signal-btn');
+        const signalBox = document.getElementById('signal-box');
+        const signalAction = document.getElementById('signal-action');
+        const signalInfo = document.getElementById('signal-info');
+        const signalTime = document.getElementById('signal-time');
+
+        // Current timeframe
+        let currentTime = '1m';
+
+        // Login function
+        loginBtn.addEventListener('click', () => {
+            if (passwordInput.value === '4455') {
+                loginScreen.style.display = 'none';
+                tradingScreen.style.display = 'block';
+            } else {
+                passwordInput.classList.add('error-shake');
+                setTimeout(() => {
+                    passwordInput.classList.remove('error-shake');
+                }, 500);
+            }
+        });
+
+        // Logout function
+        logoutBtn.addEventListener('click', () => {
+            tradingScreen.style.display = 'none';
+            loginScreen.style.display = 'block';
+            passwordInput.value = '';
+            signalBox.style.display = 'none';
+        });
+
+        // Time selection
+        timeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                timeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTime = btn.getAttribute('data-time');
+            });
+        });
+
+        // Generate signal function
+        function generateSignal() {
+            const platform = platformSelect.value;
+            const pair = currencySelect.value;
+            const pairName = pair.split(' (')[0];
+            
+            // 60% CALL, 40% PUT probability
+            const isCall = Math.random() < 0.6;
+            
+            // Win chance 70-90%
+            const winChance = Math.floor(Math.random() * 21) + 70;
+            
+            return {
+                platform: platform,
+                pair: pairName,
+                pairFull: pair,
+                action: isCall ? 'CALL (UP)' : 'PUT (DOWN)',
+                chance: winChance,
+                time: new Date().toLocaleTimeString(),
+                expiry: calculateExpiry(currentTime)
+            };
+        }
+
+        // Calculate expiry time
+        function calculateExpiry(timeframe) {
+            const now = new Date();
+            const unit = timeframe.slice(-1);
+            const value = parseInt(timeframe);
+            
+            if (unit === 's') now.setSeconds(now.getSeconds() + value);
+            if (unit === 'm') now.setMinutes(now.getMinutes() + value);
+            
+            return now.toLocaleTimeString();
+        }
+
+        // Display signal
+        function showSignal(signal) {
+            // Hide and reset
+            signalBox.style.display = 'none';
+            
+            // Show loading state
+            signalBtn.textContent = 'ANALYZING MARKET...';
+            signalBtn.style.background = 'linear-gradient(45deg, #222, #111)';
+            
+            // Simulate analysis delay
+            setTimeout(() => {
+                signalBtn.textContent = 'GENERATE KILL SIGNAL';
+                signalBtn.style.background = 'linear-gradient(45deg, var(--blood), var(--neon))';
+                
+                // Set signal content
+                signalAction.textContent = signal.action;
+                signalAction.className = `signal-action ${signal.action.includes('CALL') ? 'buy' : 'sell'}`;
+                
+                signalInfo.innerHTML = `
+                    <strong>PLATFORM:</strong> ${signal.platform}<br>
+                    <strong>PAIR:</strong> ${signal.pairFull}<br>
+                    <strong>TIMEFRAME:</strong> ${currentTime}<br>
+                    <strong>WIN CHANCE:</strong> ${signal.chance}%<br>
+                    <strong>EXPIRY:</strong> ${signal.expiry}
+                `;
+                
+                signalTime.textContent = `SIGNAL TIME: ${signal.time}`;
+                
+                // Show signal box
+                signalBox.className = `signal-box ${signal.action.includes('CALL') ? 'buy' : 'sell'}`;
+                signalBox.style.display = 'block';
+                
+            }, 1500 + Math.random() * 1000); // 1.5-2.5 sec delay
+        }
+
+        // Generate signal on click
+        signalBtn.addEventListener('click', () => {
+            const signal = generateSignal();
+            showSignal(signal);
+        });
+    </script>
+</body>
+</html>
